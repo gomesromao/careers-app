@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Coconut Careers — Sign up</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+      /* ============================================================
+         Coconut Careers — Auth page (single-column, mobile-first)
+         Mirrors the real Lovable layout: header → hero → team grid
+         → auth card → stats bar
+         ============================================================ */
+
+      :root {
+        --background: 0 0% 100%;
+        --foreground: 222 24% 14%;
+        --navy: 222 38% 12%;
+        --navy-hover: 222 38% 18%;
+
+        --card: 0 0% 100%;
+
+        --primary-green: 142 76% 45%;
+        --primary-green-soft: 142 70% 90%;
+
+        --bright: 115 100% 75%;
+        --aqua: 162 92% 81%;
+        --sky: 207 81% 88%;
+        --coconut: 107 91% 90%;
+
+        --muted: 210 20% 96%;
+        --muted-foreground: 215 14% 45%;
+
+        --border: 214 24% 90%;
+        --border-strong: 214 24% 84%;
+        --input: 214 24% 88%;
+        --ring: 222 38% 30%;
+
+        --radius: 0.875rem;
+        --radius-lg: 1.25rem;
+        --radius-pill: 999px;
+
+        --shadow-sm: 0 1px 2px hsl(222 24% 14% / .04);
+        --shadow-md: 0 8px 24px -10px hsl(222 24% 14% / .12),
+                     0 2px 6px hsl(222 24% 14% / .04);
+        --shadow-card: 0 24px 60px -28px hsl(222 24% 14% / .25),
+                       0 2px 8px hsl(222 24% 14% / .04);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      html { -webkit-text-size-adjust: 100%; }
+
+      body {
+        font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        color: hsl(var(--foreground));
+        background:
+          radial-gradient(80% 40% at 50% 110%, hsl(115 100% 92%) 0%, transparent 60%),
+          radial-gradient(60% 30% at 100% 0%, hsl(162 92% 94%) 0%, transparent 55%),
+          radial-gradient(60% 30% at 0% 0%, hsl(207 81% 96%) 0%, transparent 55%),
+          hsl(0 0% 100%);
+        background-attachment: fixed;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      @media (min-width: 720px) { .container { padding: 0 32px; } }
+      @media (min-width: 1024px) { .container { padding: 0 48px; } }
+
+      /* ─────────────  HEADER  ───────────── */
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(12px);
+        background: hsl(0 0% 100% / .7);
+        border-bottom: 1px solid hsl(var(--border) / .6);
+      }
+      .header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        gap: 16px;
+      }
+      .logo-link { display: inline-flex; align-items: center; }
+      .logo-link img { height: 26px; width: auto; display: block; }
+
+      .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        line-height: 1;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        border: 1px solid transparent;
+        padding: 11px 20px;
+        transition: background .15s ease, border-color .15s ease,
+                    color .15s ease, transform .05s ease, box-shadow .15s ease;
+        white-space: nowrap;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+
+      .btn-ghost {
+        background: hsl(0 0% 100%);
+        border-color: hsl(var(--border-strong));
+        color: hsl(var(--foreground));
+      }
+      .btn-ghost:hover { background: hsl(210 20% 98%); border-color: hsl(214 24% 78%); }
+
+      .btn-navy {
+        background: hsl(var(--navy));
+        color: #fff;
+        border-color: hsl(var(--navy));
+      }
+      .btn-navy:hover { background: hsl(var(--navy-hover)); border-color: hsl(var(--navy-hover)); }
+
+      .hamburger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px; height: 42px;
+        border-radius: 12px;
+        border: 1px solid hsl(var(--border-strong));
+        background: hsl(0 0% 100%);
+        color: hsl(var(--foreground));
+        cursor: pointer;
+      }
+      .hamburger svg { width: 20px; height: 20px; }
+      .hamburger:hover { background: hsl(210 20% 98%); }
+
+      .desktop-only { display: none; }
+      @media (min-width: 720px) {
+        .desktop-only { display: inline-flex; }
+        .mobile-only { display: none; }
+      }
+      /* allow desktop-only inline elements (br, span) to behave naturally */
+      br.desktop-only { display: none; }
+      @media (min-width: 720px) { br.desktop-only { display: inline; } }
+
+      .mobile-menu {
+        display: none;
+        padding: 12px 0 16px;
+        border-top: 1px solid hsl(var(--border));
+        background: hsl(0 0% 100% / .9);
+      }
+      .mobile-menu.is-open { display: block; }
+      .mobile-menu .btn { width: 100%; margin-bottom: 8px; }
+      .mobile-menu .btn:last-child { margin-bottom: 0; }
+      @media (min-width: 720px) { .mobile-menu { display: none !important; } }
+
+      /* ─────────────  HERO  ───────────── */
+
+      .hero {
+        text-align: center;
+        padding: 40px 0 28px;
+      }
+      @media (min-width: 720px) { .hero { padding: 64px 0 40px; } }
+      @media (min-width: 1024px) { .hero { padding: 80px 0 48px; } }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: hsl(var(--primary-green));
+        margin: 0 0 18px;
+      }
+      .eyebrow::before { content: '🌴'; font-size: 1rem; }
+
+      .hero-title {
+        font-size: clamp(2rem, 5.5vw, 3.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+        font-weight: 800;
+        margin: 0 auto 18px;
+        max-width: 22ch;
+      }
+      .hero-title .highlight {
+        background: linear-gradient(90deg,
+                      hsl(142 76% 38%) 0%,
+                      hsl(162 80% 42%) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-sub {
+        font-size: clamp(0.9375rem, 1.6vw, 1.0625rem);
+        color: hsl(var(--muted-foreground));
+        max-width: 56ch;
+        margin: 0 auto;
+      }
+
+      /* ─────────────  TEAM GRID  ───────────── */
+
+      .team {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin: 32px auto 0;
+        max-width: 1000px;
+      }
+      @media (min-width: 720px) {
+        .team {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 20px;
+          align-items: end;
+        }
+      }
+
+      .team-card {
+        background: hsl(0 0% 100% / .65);
+        backdrop-filter: blur(8px);
+        border: 1px solid hsl(0 0% 100% / .8);
+        border-radius: var(--radius-lg);
+        padding: 14px 14px 18px;
+        text-align: center;
+        box-shadow: 0 10px 30px -16px hsl(222 24% 14% / .18);
+        transition: transform .25s ease, box-shadow .25s ease;
+      }
+      .team-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 36px -16px hsl(222 24% 14% / .25);
+      }
+
+      @media (min-width: 720px) {
+        .team-card:nth-child(1) { transform: translateY(0); }
+        .team-card:nth-child(2) { transform: translateY(-18px); }
+        .team-card:nth-child(3) { transform: translateY(8px); }
+        .team-card:nth-child(4) { transform: translateY(-10px); }
+        .team-card:nth-child(1):hover { transform: translateY(-4px); }
+        .team-card:nth-child(2):hover { transform: translateY(-22px); }
+        .team-card:nth-child(3):hover { transform: translateY(4px); }
+        .team-card:nth-child(4):hover { transform: translateY(-14px); }
+      }
+
+      .team-role {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        color: hsl(var(--muted-foreground));
+        margin: 0 0 10px;
+      }
+      @media (min-width: 720px) { .team-role { font-size: 0.75rem; } }
+
+      .team-photo {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: var(--radius);
+        display: block;
+      }
+
+      .team-name {
+        display: inline-block;
+        margin-top: 14px;
+        background: hsl(0 0% 100%);
+        border: 1px solid hsl(var(--border));
+        padding: 6px 18px;
+        border-radius: var(--radius-pill);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: hsl(var(--foreground));
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* ─────────────  AUTH CARD  ───────────── */
+
+      .auth-wrap {
+        margin: 40px auto 32px;
+        width: 100%;
+        max-width: 480px;
+        padding: 0 4px;
+      }
+      @media (min-width: 720px) { .auth-wrap { margin: 56px auto 48px; } }
+
+      .auth-card {
+        background: hsl(var(--card));
+        border: 1px solid hsl(var(--border));
+        border-radius: var(--radius-lg);
+        padding: 28px 22px;
+        box-shadow: var(--shadow-card);
+      }
+      @media (min-width: 480px) { .auth-card { padding: 32px 28px; } }
+
+      .auth-head { text-align: center; margin-bottom: 22px; }
+      .auth-brand-word {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: hsl(var(--foreground));
+        margin: 0;
+        line-height: 1.2;
+      }
+      .auth-sub {
+        margin: 6px 0 0;
+        font-size: 0.9375rem;
+        color: hsl(var(--muted-foreground));
+      }
+
+      .tabs {
+        background: hsl(var(--muted));
+        padding: 4px;
+        border-radius: var(--radius-pill);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        margin-bottom: 22px;
+      }
+      .tab-btn {
+        appearance: none;
+        background: transparent;
+        border: 0;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: hsl(var(--muted-foreground));
+        padding: 10px 12px;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+      }
+      .tab-btn[aria-selected="true"] {
+        background: hsl(0 0% 100%);
+        color: hsl(var(--foreground));
+        box-shadow: var(--shadow-sm);
+      }
+      .tab-btn:focus-visible {
+        outline: 2px solid hsl(var(--ring));
+        outline-offset: 2px;
+      }
+
+      form { display: flex; flex-direction: column; gap: 14px; }
+      .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .field label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: hsl(var(--foreground));
+      }
+
+      .input {
+        width: 100%;
+        font-family: inherit;
+        font-size: 1rem;
+        color: hsl(var(--foreground));
+        background: hsl(0 0% 100%);
+        border: 1px solid hsl(var(--input));
+        border-radius: var(--radius);
+        padding: 13px 14px;
+        transition: border-color .15s ease, box-shadow .15s ease;
+        min-width: 0;
+      }
+      .input::placeholder { color: hsl(215 14% 60%); }
+      .input:hover { border-color: hsl(214 24% 78%); }
+      .input:focus {
+        outline: none;
+        border-color: hsl(var(--ring));
+        box-shadow: 0 0 0 3px hsl(var(--ring) / .15);
+      }
+
+      .terms {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 4px 0 8px;
+        font-size: 0.875rem;
+        color: hsl(var(--foreground));
+        cursor: pointer;
+        user-select: none;
+      }
+      .terms input { display: none; }
+      .terms .box {
+        flex: 0 0 20px;
+        width: 20px; height: 20px;
+        border: 1.5px solid hsl(var(--border-strong));
+        border-radius: 6px;
+        background: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+        transition: background .15s ease, border-color .15s ease;
+      }
+      .terms .box svg {
+        width: 14px; height: 14px;
+        color: #fff;
+        opacity: 0;
+        transform: scale(.6);
+        transition: opacity .15s ease, transform .15s ease;
+      }
+      .terms input:checked ~ .box {
+        background: hsl(var(--primary-green));
+        border-color: hsl(var(--primary-green));
+      }
+      .terms input:checked ~ .box svg { opacity: 1; transform: scale(1); }
+      .terms a { color: hsl(var(--primary-green)); font-weight: 600; text-decoration: none; }
+      .terms a:hover { text-decoration: underline; }
+
+      .btn-cta {
+        width: 100%;
+        background: hsl(var(--navy));
+        color: #fff;
+        border: 0;
+        border-radius: var(--radius-pill);
+        padding: 16px 20px;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.005em;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: background .15s ease, transform .05s ease, box-shadow .15s ease;
+        box-shadow: 0 8px 20px -10px hsl(var(--navy) / .6);
+      }
+      .btn-cta:hover { background: hsl(var(--navy-hover)); }
+      .btn-cta:active { transform: translateY(1px); }
+      .btn-cta:disabled { opacity: .55; cursor: not-allowed; }
+      .btn-cta:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+
+      .auth-foot {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+      }
+      .auth-foot a {
+        color: hsl(var(--primary-green));
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .auth-foot a:hover { text-decoration: underline; }
+
+      .panel { display: none; }
+      .panel.is-active { display: block; animation: fade .25s ease; }
+      @keyframes fade {
+        from { opacity: 0; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ─────────────  STATS BAR  ───────────── */
+
+      .stats {
+        background: linear-gradient(180deg,
+                      hsl(115 100% 96%) 0%,
+                      hsl(162 92% 94%) 100%);
+        border-top: 1px solid hsl(var(--border) / .6);
+        padding: 32px 0 36px;
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+        align-items: center;
+      }
+      @media (min-width: 720px) {
+        .stats-row { grid-template-columns: repeat(4, auto) 1fr; gap: 32px; }
+      }
+
+      .stat { text-align: left; }
+      .stat-value {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: hsl(var(--foreground));
+        line-height: 1;
+      }
+      .stat-label {
+        margin-top: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: hsl(var(--muted-foreground));
+        text-transform: uppercase;
+      }
+      .stats-meta {
+        grid-column: 1 / -1;
+        font-size: 0.875rem;
+        color: hsl(var(--muted-foreground));
+        text-align: left;
+      }
+      @media (min-width: 720px) {
+        .stats-meta { grid-column: auto; text-align: right; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ════════════  HEADER  ════════════ -->
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="logo-link" href="#" aria-label="Coconut Virtual Professionals">
+          <img src="assets/logo-navy.png" alt="">
+        </a>
+
+        <nav class="nav-actions" aria-label="Primary">
+          <button class="btn btn-ghost desktop-only" type="button">Find a Job</button>
+          <button class="btn btn-navy desktop-only" type="button">Start Hiring</button>
+          <button class="hamburger mobile-only" type="button" id="hamburger"
+                  aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <div class="container">
+          <button class="btn btn-ghost" type="button">Find a Job</button>
+          <button class="btn btn-navy" type="button">Start Hiring</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ════════════  HERO  ════════════ -->
+    <main>
+      <section class="container hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Coconut Careers</p>
+        <h1 class="hero-title" id="hero-title">
+          Build a career with people<br class="desktop-only">
+          who've <span class="highlight">been there.</span>
+        </h1>
+        <p class="hero-sub">
+          Join 100,000+ vetted virtual professionals. Get matched with global
+          companies, paid on time, and supported by a team that's actually
+          invested in your growth.
+        </p>
+      </section>
+
+      <!-- ════════════  TEAM GRID  ════════════ -->
+      <section class="container" aria-label="Meet the team">
+        <div class="team">
+          <article class="team-card">
+            <p class="team-role">Sourcing &amp; Marketing</p>
+            <img class="team-photo" src="assets/jam.png" alt="Jam">
+            <div><span class="team-name">Jam</span></div>
+          </article>
+          <article class="team-card">
+            <p class="team-role">Sourcing Coordinator</p>
+            <img class="team-photo" src="assets/carmi.png" alt="Carmi">
+            <div><span class="team-name">Carmi</span></div>
+          </article>
+          <article class="team-card">
+            <p class="team-role">Design &amp; Content</p>
+            <img class="team-photo" src="assets/ambo.png" alt="Ambo">
+            <div><span class="team-name">Ambo</span></div>
+          </article>
+          <article class="team-card">
+            <p class="team-role">VA Success Manager</p>
+            <img class="team-photo" src="assets/steve.png" alt="Steve">
+            <div><span class="team-name">Steve</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ════════════  AUTH CARD  ════════════ -->
+      <section class="container">
+        <div class="auth-wrap">
+          <div class="auth-card">
+
+            <header class="auth-head">
+              <h2 class="auth-brand-word">Coconut Careers</h2>
+              <p class="auth-sub" id="auth-sub">Welcome to your career platform</p>
+            </header>
+
+            <div class="tabs" role="tablist" aria-label="Authentication mode">
+              <button class="tab-btn" role="tab" id="tab-signin"
+                      aria-selected="false" aria-controls="panel-signin" data-target="signin">
+                Sign In
+              </button>
+              <button class="tab-btn" role="tab" id="tab-signup"
+                      aria-selected="true" aria-controls="panel-signup" data-target="signup">
+                Sign Up
+              </button>
+            </div>
+
+            <!-- ───── SIGN UP PANEL ───── -->
+            <div class="panel is-active" role="tabpanel" id="panel-signup" aria-labelledby="tab-signup">
+              <form novalidate>
+                <div class="field">
+                  <label for="su-name">Full name</label>
+                  <input id="su-name" class="input" type="text" autocomplete="name" placeholder="Maria Santos" required>
+                </div>
+
+                <div class="field">
+                  <label for="su-email">Email</label>
+                  <input id="su-email" class="input" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="field">
+                  <label for="su-password">Password</label>
+                  <input id="su-password" class="input" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+                </div>
+
+                <div class="field">
+                  <label for="su-confirm">Confirm password</label>
+                  <input id="su-confirm" class="input" type="password" autocomplete="new-password" placeholder="Re-enter your password" required>
+                </div>
+
+                <label class="terms">
+                  <input type="checkbox" checked>
+                  <span class="box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>I agree to the <a href="#">Terms &amp; Privacy</a></span>
+                </label>
+
+                <button type="submit" class="btn-cta">Create account →</button>
+              </form>
+
+              <p class="auth-foot">
+                Already have an account?
+                <a href="#" data-switch-tab="signin">Sign in</a>
+              </p>
+            </div>
+
+            <!-- ───── SIGN IN PANEL ───── -->
+            <div class="panel" role="tabpanel" id="panel-signin" aria-labelledby="tab-signin" hidden>
+              <form novalidate>
+                <div class="field">
+                  <label for="si-email">Email</label>
+                  <input id="si-email" class="input" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="field">
+                  <label for="si-password">Password</label>
+                  <input id="si-password" class="input" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-cta">Sign in →</button>
+              </form>
+
+              <p class="auth-foot">
+                New here?
+                <a href="#" data-switch-tab="signup">Create an account</a>
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ════════════  STATS BAR  ════════════ -->
+    <section class="stats" aria-label="Trust signals">
+      <div class="container stats-row">
+        <div class="stat"><div class="stat-value">100K+</div><div class="stat-label">Talents</div></div>
+        <div class="stat"><div class="stat-value">600+</div><div class="stat-label">Companies</div></div>
+        <div class="stat"><div class="stat-value">4.9/5</div><div class="stat-label">Avg. Rating</div></div>
+        <div class="stat"><div class="stat-value">97%</div><div class="stat-label">Retention</div></div>
+        <div class="stats-meta">Trusted globally · Phoenix, AZ</div>
+      </div>
+    </section>
+
+    <script>
+      const tabs   = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+      const subEl  = document.getElementById('auth-sub');
+
+      const COPY = {
+        signin: 'Welcome back to your career platform',
+        signup: 'Welcome to your career platform',
+      };
+
+      function setTab(target) {
+        tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.target === target));
+        panels.forEach(p => {
+          const active = p.id === `panel-${target}`;
+          p.classList.toggle('is-active', active);
+          p.hidden = !active;
+        });
+        if (COPY[target]) subEl.textContent = COPY[target];
+      }
+      tabs.forEach(t => t.addEventListener('click', () => setTab(t.dataset.target)));
+      document.querySelectorAll('[data-switch-tab]').forEach(a => {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          setTab(a.dataset.switchTab);
+          const w = document.querySelector('.auth-wrap');
+          if (w) window.scrollTo({ top: w.offsetTop - 80, behavior: 'smooth' });
+        });
+      });
+
+      const hb = document.getElementById('hamburger');
+      const menu = document.getElementById('mobile-menu');
+      hb.addEventListener('click', () => {
+        const open = menu.classList.toggle('is-open');
+        hb.setAttribute('aria-expanded', open);
+      });
+    </script>
+  </body>
+</html>
